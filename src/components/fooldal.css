@@ -1,0 +1,14 @@
+.fodiv{
+    justify-content: space-evenly;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+.termek_kep{
+    width: 100%;
+    height: 400px;
+}
+.kartya{
+    margin-bottom: 15px;
+}
