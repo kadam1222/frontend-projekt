@@ -1,0 +1,32 @@
+.filter_fodiv{
+    display: block;
+    font-family: serif;
+    margin-top: 130px;
+    margin-left: 7.8%;
+}
+
+h3{
+    background-color: rgba(219, 219, 219, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.123);
+    width: 170px;
+    font-size: larger;
+}
+
+select{
+    width: 13%;
+    margin-bottom: 7px;
+
+}
+
+.min-max_ar{
+    width: 90px;
+    height: 20px;
+    margin: 5px;
+    border:1px solid rgba(0, 0, 0, 0.25)
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

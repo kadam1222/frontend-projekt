@@ -7,6 +7,7 @@ import NavDropdown from 'react-bootstrap/NavDropdown';
 import axios from "axios";
 import http from "../http-common";
 import { useEffect ,useState } from "react";
+import { NavItem } from "react-bootstrap";
 
 
 
@@ -62,28 +63,64 @@ const getSubcategories = (parentId) => {
   }, [])
   
   return(
-        <div>
-            <div style={{display:"flex", alignItems: "center", flexWrap:"nowrap", justifyContent:"space-around"}}>
-                <h2>Bolt</h2>
-                <div>
-                    <input placeholder="Keresés..." style={{width:"500px", height:"30px",  border:"1px solid rgba(0, 0, 0, 0.25)"}}></input>
-                    <button style={{width:"40px", height:"34px", border:"1px solid rgba(0, 0, 0, 0.25)"}}><FaMagnifyingGlass /></button>
-                </div>
-                <a>Belépés/Regisztráció</a>
-                <a><TfiShoppingCartFull /></a>
-            </div> 
-            <Navbar expand="lg" className="bg-body-tertiary">
-              <Container>
-              <Navbar.Toggle aria-controls="basic-navbar-nav" />
-              <Navbar.Collapse id="basic-navbar-nav">
-                <Nav className="me-auto">
-                  <CategoryDropdown title="Könyv" />
-                  <CategoryDropdown title="E-Könyv" />
-                  <CategoryDropdown title="Antikvárium" />
-                </Nav>
-              </Navbar.Collapse>
-            </Container>
-          </Navbar>
-        </div>
+   
+<Navbar expand="lg" className="bg-body-tertiary">
+  <Container>
+
+    <div style={{
+      display:"flex",
+      alignItems: "center",
+      justifyContent:"space-between",
+      flexWrap:"nowrap",
+      width: "100%"
+    }}>
+
+      <NavItem><h2>Bolt</h2></NavItem>
+
+      <Navbar.Toggle aria-controls="basic-navbar-nav" />
+
+      <Navbar.Collapse 
+        id="basic-navbar-nav"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          width: "100%"
+        }}
+      >
+
+        <Nav className="me-auto" style={{ display:"flex", flexDirection:"row", gap:"20px" }}>
+          <CategoryDropdown title="Könyv" />
+          <CategoryDropdown title="E-Könyv" />
+          <CategoryDropdown title="Antikvárium" />
+        </Nav>
+
+        <NavItem style={{
+          display:"flex",
+          alignItems:"center",
+          gap:"15px"
+        }}>
+          <div style={{ display:"flex", alignItems:"center" }}>
+            <input 
+              placeholder="Keresés..." 
+              style={{ width:"300px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
+            />
+            <button 
+              style={{ width:"40px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
+            >
+              <FaMagnifyingGlass />
+            </button>
+          </div>
+
+          <a>Belépés/Regisztráció</a>
+          <a><TfiShoppingCartFull /></a>
+        </NavItem>
+
+      </Navbar.Collapse>
+    </div>
+
+  </Container>
+</Navbar>
+
     )
 }
