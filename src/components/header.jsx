@@ -112,6 +112,12 @@ export default function Header({ onSearch }) {
                   style={{ width:"300px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
                   onChange={(e) => setKeresett(e.target.value)}
                   value={keresett}
+                  type="search"
+                  onKeyDown={(e) =>{
+                    if (e.key === "Enter"){
+                      fetchFilterData(keresett)
+                    }
+                  }}
                 />
                 <button 
                   style={{ width:"40px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
