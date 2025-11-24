@@ -6,7 +6,6 @@ import Fooldal from './components/fooldal';
 import { useState } from 'react';
 
 function App() {
-
   const [talalatok, setTalalatok] = useState(null);
 
   const handleSearch = (eredmeny) => {

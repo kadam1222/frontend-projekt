@@ -40,7 +40,8 @@ export default function Filters(){
                     <option value="Relevancia">Relevancia</option>
                     <option value="Ár (csökennő)">Ár (csökennő)</option>
                     <option value="Ár (növekvő)">Ár (növekvő)</option>
-                    <option value="Kiadás éve">Kiadás éve</option>
+                    <option value="Kiadás éve (növekvő)">Kiadás éve (növekvő)</option>
+                    <option value="Kiadás éve (csökkenő)">Kiadás éve (csökkenő)</option>
                 </select>
             </div>
             <div className="category">

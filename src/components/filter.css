@@ -1,8 +1,16 @@
 .filter_fodiv{
-    display: block;
-    font-family: serif;
-    margin-top: 130px;
-    margin-left: 7.8%;
+  display: flex;           
+  flex-direction: column;   
+  font-family: serif;
+  padding: 15px;
+  width: 250px;            
+  box-sizing: border-box;
+  background-color: #f9f9f9; 
+  margin-top: 0;           
+  margin-left: 0;           
+  min-height: 100vh;       
+  position: sticky;        
+  top: 0;
 }
 
 h3{

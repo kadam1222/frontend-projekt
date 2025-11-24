@@ -72,6 +72,7 @@ export default function Header({ onSearch }) {
   
   return(
     <Navbar expand="lg" className="bg-body-tertiary">
+      <NavItem style={{marginLeft:"14px"}}><h2>Bolt</h2></NavItem>
       <Container>
 
         <div style={{
@@ -81,7 +82,7 @@ export default function Header({ onSearch }) {
           width: "100%"
         }}>
 
-          <NavItem><h2>Bolt</h2></NavItem>
+          
 
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
