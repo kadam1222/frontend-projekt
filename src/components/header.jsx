@@ -4,123 +4,131 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-import axios from "axios";
 import http from "../http-common";
 import { useEffect ,useState } from "react";
 import { NavItem } from "react-bootstrap";
 
-
-
-export default function Header(){
-  const [fokat, setFokat] = useState()
-  const [kereso,setKereso] = useState("")
-  const [error,setError] = useState()
+export default function Header({ onSearch }) {
+  const [fokat, setFokat] = useState([]);
+  const [keresett, setKeresett] = useState("");
 
   const CategoryDropdown = ({ title }) => (
-  <NavDropdown title={title} id={`nav-${title}`}>
-    {fokat && fokat
-      .filter(f => !f.katazon)
-      .map((f) => (
-        <NavDropdown
-          key={f.id}
-          title={f.kat_nev}
-          id={`nav-sub-${f.id}`}
-        >
-          {getSubcategories(f.id).length > 0 ? (
-            getSubcategories(f.id).map(sub => (
-              <NavDropdown.Item key={sub.id} >
-                {sub.kat_nev}
-              </NavDropdown.Item>
-            ))
-          ) : (
-            <NavDropdown.Item disabled>Nincs alkategória</NavDropdown.Item>
-          )}
-        </NavDropdown>
-      ))
-    }
-  </NavDropdown>
-);
+    <NavDropdown title={title} id={`nav-${title}`}>
+      {fokat
+        .filter(f => !f.katazon)
+        .map((f) => (
+          <NavDropdown
+            key={f.id}
+            title={f.kat_nev}
+            id={`nav-sub-${f.id}`}
+          >
+            {getSubcategories(f.id).length > 0 ? (
+              getSubcategories(f.id).map(sub => (
+                <NavDropdown.Item key={sub.id}>
+                  {sub.kat_nev}
+                </NavDropdown.Item>
+              ))
+            ) : (
+              <NavDropdown.Item disabled>Nincs alkategória</NavDropdown.Item>
+            )}
+          </NavDropdown>
+        ))
+      }
+    </NavDropdown>
+  );
 
-const getSubcategories = (parentId) => {
-  return fokat.filter(k => k.katazon === parentId);
-};
+  const getSubcategories = (parentId) => {
+    return fokat.filter(k => k.katazon === parentId);
+  };
 
-
-
-  const fetchData = async () =>{
+  const fetchData = async () => {
     try{ 
       const response = await http.get('/konyvek/kategoria');
-      setFokat(response.data)
+      setFokat(response.data);
     }
     catch(error){
-      setError(error.message);
       console.error('Error fetching data: ', error);
     }
-  }
+  };
+
+  const fetchFilterData = async (kereso) => {
+    try{ 
+      const response = await http.get('/konyvek/fokereso', {
+        params: {
+          cim: kereso,
+          szerzo: kereso
+        }
+      });
+      onSearch(response.data);
+
+    } catch(error){
+      console.error('Error fetching search data:', error);
+    }
+  };
 
   useEffect(()=>{      
     fetchData();
-  }, [])
+  }, []);
   
   return(
-   
-<Navbar expand="lg" className="bg-body-tertiary">
-  <Container>
+    <Navbar expand="lg" className="bg-body-tertiary">
+      <Container>
 
-    <div style={{
-      display:"flex",
-      alignItems: "center",
-      justifyContent:"space-between",
-      flexWrap:"nowrap",
-      width: "100%"
-    }}>
-
-      <NavItem><h2>Bolt</h2></NavItem>
-
-      <Navbar.Toggle aria-controls="basic-navbar-nav" />
-
-      <Navbar.Collapse 
-        id="basic-navbar-nav"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          width: "100%"
-        }}
-      >
-
-        <Nav className="me-auto" style={{ display:"flex", flexDirection:"row", gap:"20px" }}>
-          <CategoryDropdown title="Könyv" />
-          <CategoryDropdown title="E-Könyv" />
-          <CategoryDropdown title="Antikvárium" />
-        </Nav>
-
-        <NavItem style={{
+        <div style={{
           display:"flex",
-          alignItems:"center",
-          gap:"15px"
+          alignItems: "center",
+          justifyContent:"space-between",
+          width: "100%"
         }}>
-          <div style={{ display:"flex", alignItems:"center" }}>
-            <input 
-              placeholder="Keresés..." 
-              style={{ width:"300px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
-            />
-            <button 
-              style={{ width:"40px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
-            >
-              <FaMagnifyingGlass />
-            </button>
-          </div>
 
-          <a>Belépés/Regisztráció</a>
-          <a><TfiShoppingCartFull /></a>
-        </NavItem>
+          <NavItem><h2>Bolt</h2></NavItem>
 
-      </Navbar.Collapse>
-    </div>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
-  </Container>
-</Navbar>
+          <Navbar.Collapse 
+            id="basic-navbar-nav"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "100%"
+            }}
+          >
 
-    )
+            <Nav className="me-auto" style={{ display:"flex", flexDirection:"row", gap:"20px" }}>
+              <CategoryDropdown title="Könyv" />
+              <CategoryDropdown title="E-Könyv" />
+              <CategoryDropdown title="Antikvárium" />
+            </Nav>
+
+            <NavItem style={{
+              display:"flex",
+              alignItems:"center",
+              gap:"15px"
+            }}>
+              <div style={{ display:"flex", alignItems:"center" }}>
+                <input 
+                  placeholder="Keresés..." 
+                  style={{ width:"300px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
+                  onChange={(e) => setKeresett(e.target.value)}
+                  value={keresett}
+                />
+                <button 
+                  style={{ width:"40px", height:"30px", border:"1px solid rgba(0,0,0,0.25)" }}
+                  onClick={() => fetchFilterData(keresett)}
+                >
+                  <FaMagnifyingGlass />
+                </button>
+              </div>
+
+              <a>Belépés/Regisztráció</a>
+              <a><TfiShoppingCartFull /></a>
+            </NavItem>
+
+          </Navbar.Collapse>
+        </div>
+
+      </Container>
+    </Navbar>
+  );
 }

@@ -5,56 +5,47 @@ import httpCommon from '../http-common';
 import { useState , useEffect } from 'react';
 import "./fooldal.css"
 
+function Fooldal({ talalatok }) { 
 
-function Fooldal() {
+  const [adatok, setAdat] = useState([]);
 
-    const [adatok,setAdat] = useState([])
-    const [error, setError] = useState(false)
+  const fetchData = async () => {
+    try{ 
+      const response = await httpCommon.get('/konyvek');
+      setAdat(response.data);
+    }
+    catch(error){
+      console.error('Error fetching data: ', error);
+    }
+  };
 
-    const fetchData = async () =>{
-        try{ 
-          const response = await httpCommon.get('/konyvek');
-          setAdat(response.data)
-        }
-        catch(error){
-          setError(error.message);
-          console.error('Error fetching data: ', error);
-        }
-      }
-
-useEffect(()=>{      
+  useEffect(()=>{      
     fetchData();
-  }, [])
-  
+  }, []);
+
+  const megjelenoLista = talalatok !== null ? talalatok : adatok;
+
   return (
-    <>
-    {adatok && (
-        <div className='fodiv'>
-        {adatok.map((t, index) =>(
+    <div className='fodiv'>
+      {megjelenoLista.map((t, index) => (
         <Card style={{ width: '18rem' }} key={index} className='kartya'>
-      <Card.Img variant="top" src={`/kepek/${t.ISBN}.jpg`} className='termek_kep'/>
-      <Card.Body >
-        <Card.Title>{t.cim}</Card.Title>
-        <Card.Subtitle>{t.szerzok}</Card.Subtitle>
-        <Card.Text>
-            {t.leiras.substring(0,100) + "..."}
-        </Card.Text>
-      </Card.Body>
-      <ListGroup className="list-group-flush">
-        <ListGroup.Item>{t.kiado_nev}</ListGroup.Item>
-        <ListGroup.Item>{t.kiadas_eve}</ListGroup.Item>
-        <ListGroup.Item>{t.ar} KWD</ListGroup.Item>
-      </ListGroup>
-      <Card.Body>
-        <Button variant="primary">Kosárba rakom</Button>
-      </Card.Body>
-    </Card>
-    
-    ))}
+          <Card.Img variant="top" src={`/kepek/${t.ISBN}.jpg`} className='termek_kep'/>
+          <Card.Body>
+            <Card.Title>{t.cim}</Card.Title>
+            <Card.Subtitle>{t.szerzok}</Card.Subtitle>
+            <Card.Text>{t.leiras.substring(0,100) + "..."}</Card.Text>
+          </Card.Body>
+          <ListGroup className="list-group-flush">
+            <ListGroup.Item>{t.kiado_nev}</ListGroup.Item>
+            <ListGroup.Item>{t.kiadas_eve}</ListGroup.Item>
+            <ListGroup.Item>{t.ar} KWD</ListGroup.Item>
+          </ListGroup>
+          <Card.Body>
+            <Button variant="primary">Kosárba rakom</Button>
+          </Card.Body>
+        </Card>
+      ))}
     </div>
-    )}
-    
-    </>
   );
 }
 
